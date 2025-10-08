@@ -1,17 +1,48 @@
 
 from pathlib import Path
+import yaml
+import os
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'django-insecure-y3(g0vbknn2qbyf2(h=7m7ggf5mn($kp4(@t&dq0lp7y44li_-'
+with open(BASE_DIR / "secrets.yml") as f:
+    secrets = yaml.safe_load(f)
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+SECRET_KEY = secrets["django"]["secret_key"]
+DEBUG = secrets["django"]["debug"]
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
+
+################
+### SERVICES ###
+################
+
+BEN2_URL = "http://51.250.32.115:8000/process"
+
+FILM_URL = "http://89.169.130.253:8000/"
+
+OPENAI_API_KEY = secrets["openai"]["secret_key"]
+
+##########
+### S3 ###
+##########
+
+AWS_STORAGE_BUCKET_NAME = secrets["s3"]["bucket"]
+AWS_STORAGE_REGION = secrets["s3"]["region"]
+AWS_ACCESS_KEY_ID = secrets["s3"]["access_key_id"]
+AWS_SECRET_ACCESS_KEY = secrets["s3"]["access_key"]
 
 
-# Application definition
+##############
+### CELERY ###
+##############
+
+CELERY_BROKER_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
+CELERY_RESULT_BACKEND = os.getenv("REDIS_URL", "redis://localhost:6379/0")
+
+############
+### APPS ###
+############
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -20,6 +51,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'core',
+    'cars',
 ]
 
 MIDDLEWARE = [
@@ -52,8 +85,9 @@ TEMPLATES = [
 WSGI_APPLICATION = 'goyard.wsgi.application'
 
 
-# Database
-# https://docs.djangoproject.com/en/5.2/ref/settings/#databases
+##########
+### DB ###
+##########
 
 DATABASES = {
     'default': {
@@ -62,6 +96,9 @@ DATABASES = {
     }
 }
 
+##########################
+### PASSWORD VALIDTION ###
+##########################
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
