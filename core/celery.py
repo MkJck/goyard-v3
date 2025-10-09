@@ -3,6 +3,6 @@ from celery import Celery
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'goyard.settings')
 
-app = Celery('goyard-v3')
+app = Celery('goyard')
 app.config_from_object('django.conf:settings', namespace='CELERY')
 app.autodiscover_tasks()
