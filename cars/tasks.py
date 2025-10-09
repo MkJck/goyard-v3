@@ -1,31 +1,3 @@
-# import boto3
-# from celery import shared_task
-# from django.conf import settings
-# import uuid
-
-# s3_client = boto3.client(
-#     "s3",
-#     aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
-#     aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
-#     region_name=settings.AWS_STORAGE_REGION,
-# )
-
-# @shared_task(time_limit=10, soft_time_limit=5)
-# def upload_photo_to_s3(file_content, content_type):
-#     file_key = f"raw_photos/{uuid.uuid4()}.jpg"
-#     try:
-#         s3_client.put_object(
-#             Bucket=settings.AWS_STORAGE_BUCKET_NAME,
-#             Key=file_key,
-#             Body=file_content,
-#             ContentType=content_type
-#         )
-#     except Exception as e:
-#         return {"error": str(e)}
-
-#     file_url = f"https://{settings.AWS_STORAGE_BUCKET_NAME}.s3.{settings.AWS_STORAGE_REGION}.yandexcloud.net/{file_key}"
-#     return {"url": file_url}
-
 import json
 import logging
 import time
@@ -184,3 +156,4 @@ def process_and_recognize(self, in_key: str, content_type: str):
         return {"status": "error", "error": f"parse fail: {e}", "raw_output": text_out}
 
     return {"status": "done", "car_info": car_info, "photo_url": presigned_url, "s3_keys": {"input": in_key, "output": out_key}}
+    
